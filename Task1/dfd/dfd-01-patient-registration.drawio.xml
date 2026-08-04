@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" agent="kimi-code-cli" version="24.7.8" type="device">
+  <diagram name="DFD-01 Регистрация и запись пациента" id="dfd-01">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="DFD-01. Регистрация и запись пациента — As-Is и рекомендуемые меры защиты" style="text;html=1;fontSize=16;fontStyle=1;fontColor=#333333;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="Граница доверия: периметр компании (офис, локальная сеть, файловый сервер)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#CC0000;dashPattern=8 4;fontColor=#CC0000;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;container=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="70" width="860" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="patient" value="Пациент&lt;br&gt;[внешняя сущность]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#666666;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="reception" value="Сотрудник ресепшена&lt;br&gt;[внешняя сущность]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#666666;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="40" y="230" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p11" value="1.1 Запись пациента на приём&lt;br&gt;[процесс]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="280" y="70" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p12" value="1.2 Регистрация пациента&lt;br&gt;[процесс]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="280" y="230" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p13" value="1.3 Заключение договора&lt;br&gt;[процесс]" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="280" y="390" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="Х1. Журналы записи к специалистам (Excel)&lt;br&gt;[хранилище]" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="580" y="70" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Х2. Excel «Пациенты»&lt;br&gt;[хранилище]" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="580" y="230" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Х3. Файлы пациента: сканы, расширенная форма (JPG/PDF)&lt;br&gt;[хранилище]" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="580" y="390" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="Х4. Сканы договоров&lt;br&gt;[хранилище]" style="shape=datastore;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#333333;fontSize=12;" vertex="1" parent="boundary">
+          <mxGeometry x="580" y="540" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="note-store" value="Меры для всех хранилищ:&lt;br&gt;• шифрование при хранении;&lt;br&gt;• RBAC: доступ только профильным ролям;&lt;br&gt;• аудит доступа с алертингом;&lt;br&gt;• тегирование: data_category, sensitivity=personal/special, retention;&lt;br&gt;• регламент хранения и удаление по запросу субъекта." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#333333;fontSize=11;align=left;spacingLeft=6;spacingTop=4;" vertex="1" parent="boundary">
+          <mxGeometry x="280" y="540" width="270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="note-channel" value="Меры для канала с пациентом:&lt;br&gt;• при переходе на портал — TLS;&lt;br&gt;• Data Minimization: собирать только необходимое;&lt;br&gt;• фиксация согласия на обработку ПДн." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#333333;fontSize=11;align=left;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="note-process" value="Меры для процессов:&lt;br&gt;• маскирование ПДн при отображении не-профильным ролям;&lt;br&gt;• прикладной аудит операций ввода;&lt;br&gt;• валидация и единые формы ввода (снижение ошибок ручной обработки)." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontColor=#333333;fontSize=11;align=left;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="1. ПДн: Ф. И. О., дата рождения,&lt;br&gt;телефон, e-mail (запись на приём)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#CC0000;dashed=1;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="patient" target="reception">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="2. Расширенная форма: адрес,&lt;br&gt;место работы/учёбы, хронические заболевания" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#CC0000;dashed=1;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="patient" target="reception">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="3. Ввод записи: Ф. И. О., специалист, дата и время" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="reception" target="p11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="4. Регистрация: ПДн + расширенная форма" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="reception" target="p12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="5. Оформление клиентского договора" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="reception" target="p13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="чтение/запись: записи к специалисту" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p11" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="запись: Ф. И. О., дата рождения, телефон, e-mail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p12" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="сохранение: сканы документов, расширенная форма" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p12" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="сохранение: скан договора (Допущение)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#666666;fontColor=#333333;fontSize=11;jumpStyle=arc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p13" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1-link" style="dashed=1;html=1;strokeColor=#D79B00;endArrow=none;startArrow=none;" edge="1" parent="boundary" source="note-store" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2-link" style="dashed=1;html=1;strokeColor=#D79B00;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="note-channel" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n3-link" style="dashed=1;html=1;strokeColor=#D79B00;endArrow=none;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="note-process" target="p12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Легенда&lt;/b&gt;&lt;br&gt;Серый прямоугольник — внешняя сущность&lt;br&gt;Синий блок — процесс&lt;br&gt;Жёлтый цилиндр — хранилище данных&lt;br&gt;Красная пунктирная рамка — граница доверия&lt;br&gt;Красная пунктирная стрелка — поток через границу доверия / неконтролируемый канал&lt;br&gt;Оранжевая заметка — рекомендуемые меры защиты&lt;br&gt;Стрелки подписаны: операция и передаваемые данные" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="320" height="180" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
